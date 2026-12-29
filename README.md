@@ -146,7 +146,7 @@ npm test
 TEST_DATABASE_URL=postgres://ledger:ledger@localhost:5432/ledger npm test
 ```
 
-Tests cover signature tampering and expiry, malformed input, authentication, payload limits, durable duplicate handling, identity conflicts, safe amounts, missing records, field mismatches, out-of-order events, ties, grace periods, empty reports and stored run retrieval. PostgreSQL-backed tests isolate each test in its own schema and roll it back. Use a disposable test database, not production.
+Tests cover signature tampering and expiry, malformed input, authentication, payload limits, durable duplicate handling, identity conflicts, safe amounts, missing records, field mismatches, out-of-order events, ties, grace periods, empty reports and stored run retrieval. A concurrency test sends 32 simultaneous deliveries of the same event and asserts one 201, thirty-one 200s and a single stored row, then replays them and asserts nothing is added. PostgreSQL-backed tests isolate each test in its own schema and roll it back. Use a disposable test database, not production.
 
 The GitHub Actions workflow runs type checks, the build, tests on embedded PostgreSQL, tests on a PostgreSQL 16 service, and Compose configuration validation. The workflow is not proof of a deployment or a container smoke test.
 
